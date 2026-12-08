@@ -32,6 +32,10 @@ system_user = Ig::SystemUser.new(access_token: token.access_token)
 system_user.client_business_id    # => "9001"
 system_user.instagram_account_ids # => ["17841400000000001"]
 
+# The business portfolio; reading it may need business_management (raises Ig::HTTPError)
+business = Ig::Business.new(id: system_user.client_business_id, access_token: token.access_token)
+business.profile                  # => {"id" => "9001", "name" => "Client Co"}
+
 # 3. Read an account
 account = Ig::User.new(id: "17841400000000001", access_token: token.access_token)
 account.profile                   # => {"id" => ..., "username" => ..., "followers_count" => ...}

@@ -6,6 +6,7 @@ require_relative "ig/http_error"
 require_relative "ig/request"
 require_relative "ig/oauth"
 require_relative "ig/system_user"
+require_relative "ig/business"
 require_relative "ig/media"
 require_relative "ig/user"
 
